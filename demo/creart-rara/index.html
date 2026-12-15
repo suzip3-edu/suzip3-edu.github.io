@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 아이 미술 성향 진단기 | 크리아트울산명촌라라미술학원</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f6f2,#161822);--card:light-dark(#fff,#1f2333);--ink:light-dark(#1d2230,#f0f2f8);--sub:light-dark(#5f6678,#a7afc4);--line:light-dark(#e5dfd5,#31384f);--navy:#1d2b4f;--gold:#ffb838;--coral:#e85d4a;--teal:#1f9d8b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:24px max(5vw,18px) 28px}
+.eyebrow{display:inline-block;color:var(--gold);font-size:13.5px;font-weight:700;margin-bottom:6px}
+header h1{margin:0;font-size:clamp(28px,6vw,42px);line-height:1.15;font-weight:900;word-break:keep-all}
+header h1 span{color:var(--gold)}
+header p{margin:10px 0 0;color:#cfd7ea;font-size:15.5px;max-width:36em}
+main{max-width:760px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+.step{margin-bottom:26px}
+.step h2{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.step h2 b{background:var(--coral);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px;flex:none}
+.hint{color:var(--sub);font-size:14px;margin:0 0 12px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.chips,.styles{grid-template-columns:1fr}}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip,.style-btn{min-height:66px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;text-align:left}
+.chip{text-align:center}
+.chip strong{display:block;font-size:19px}.chip small{color:var(--sub);font-size:13px}
+.style-btn strong{display:block;font-size:17px;margin-bottom:2px}.style-btn small{color:var(--sub);font-size:13px;display:block}
+.chip[aria-pressed=true],.style-btn[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.chip[aria-pressed=true] small,.style-btn[aria-pressed=true] small{color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#result{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px clamp(16px,4vw,28px)}
+#result[hidden]{display:none}
+.res-title{font-size:clamp(21px,4.5vw,27px);line-height:1.25;margin:0 0 8px;font-weight:900;word-break:keep-all}
+.badge{display:inline-block;background:color-mix(in srgb,var(--coral) 14%,transparent);color:var(--coral);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.card-box{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.card-box h4{margin:0 0 6px;font-size:16px}
+.card-box p{margin:0;font-size:14.5px;color:var(--ink)}
+h3{font-size:18.5px;margin:22px 0 4px}
+ol.rx{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:r}
+ol.rx li{counter-increment:r;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+ol.rx li::before{content:counter(r);flex:none;width:28px;height:28px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:14px}
+.sig{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.sig:first-of-type{border-top:0}
+.sig input{width:22px;height:22px;flex:none;margin-top:2px}
+.plan{border-radius:16px;padding:14px 16px;margin-top:12px;background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.plan b.lv{font-size:17.5px}
+.plan ol{margin:8px 0 0;padding-left:20px}.plan li{margin-bottom:4px;font-size:14.5px}
+.book-box{margin-top:22px;border:2px dashed var(--teal);border-radius:18px;padding:14px 16px;background:color-mix(in srgb,var(--teal) 7%,var(--card))}
+.bk-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:13.5px;font-weight:700;color:var(--teal)}
+.bk-text{font-size:13.5px;line-height:1.45;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;word-break:keep-all}
+.bk-copy{min-height:36px;border-radius:10px;border:1.5px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;font-size:13px;padding:4px 12px;flex:none}
+.cta{display:block;text-align:center;margin-top:12px;background:var(--navy);color:#fff;text-decoration:none;border-radius:16px;padding:16px;font-weight:900;font-size:17.5px}
+.cta small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.sub-link{display:block;text-align:center;margin-top:10px;font-size:13.5px;color:var(--sub);text-decoration:underline}
+.bk-msg{font-size:12.5px;color:var(--sub);margin:8px 0 0;min-height:1.3em}
+.bk-msg.ok{color:var(--teal);font-weight:700}
+footer{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--sub);font-size:13px}
+</style></head><body>
+<header>
+  <span class="eyebrow">크리아트울산명촌라라미술학원 학부모님을 위한</span>
+  <h1>우리 아이 미술 <span>성향 진단기</span></h1>
+  <p>아이 연령과 평소 표현 스타일을 고르면, 지금 단계에 꼭 맞는 수업 방향과 집에서 해볼 활동 2가지를 알려 드려요.</p>
+</header>
+<main>
+  <section class="step"><h2><b>1</b>아이 연령대를 골라 주세요</h2><p class="hint">지금 학년 기준으로 선택하면 돼요.</p><div class="chips" id="ages"></div></section>
+  <section class="step" id="s2" hidden><h2><b>2</b>집에서 그림 그리거나 만들 때 어떤 모습인가요?</h2><p class="hint">가장 가까운 한 가지를 골라 주세요.</p><div class="styles" id="styles"></div></section>
+  <section id="result" hidden aria-live="polite"></section>
+</main>
+<footer>참고용 자가진단이에요. 이름·연락처는 저장하지 않아요.<br>크리아트울산명촌라라미술학원 · 울산 북구 명촌10길 25 2층 · 0507-1473-6555</footer>
+<script>
+{
+const PHONE = '0507-1473-6555';
+const PLACE_URL = 'https://m.place.naver.com/place/1518154708';
+const AGES = [
+  {id:'k', label:'유아 (5~7세)', sub:'소근육 · 탐색기'},
+  {id:'el', label:'초등 저학년 (1~3학년)', sub:'표현 확장기'},
+  {id:'eh', label:'초등 고학년 (4~6학년)', sub:'기초 · 완성기'}
+];
+const STYLES = [
+  {id:'story', title:'상상 · 이야기 그리기', sub:'캐릭터나 자기만의 이야기를 자주 그려요',
+   rec:'창의 융합 · 스토리텔링 표현 반',
+   why:'상상력이 풍부한 아이일수록 머릿속 장면을 화면에 담아내는 구성력과 재료 경험이 함께 자라면 자신감이 크게 붙어요.',
+   tips:['"이 그림엔 어떤 일이 일어나고 있어?" 하고 한 마디 먼저 물어봐 주세요.','연필뿐 아니라 오일파스텔·수채·콜라주처럼 손맛이 다른 재료를 번갈아 쥐여 주면 좋아요.']},
+  {id:'obs', title:'관찰 · 꼼꼼한 묘사', sub:'사물이나 사진을 보고 닮게 그리려 해요',
+   rec:'기초 드로잉 · 형태 관찰 반',
+   why:'눈으로 본 것을 손으로 옮기는 힘이 좋은 시기예요. 틀에 박힌 모방보다 빛·비례·질감을 자연스럽게 익히면 표현 깊이가 확 달라져요.',
+   tips:['실물 과일이나 컵 하나를 앞에 두고 5분만 천천히 선으로 따라 그려 보게 하세요.','지우개를 10분 뒤에 쓰게 하면 선을 고르는 관찰력이 훨씬 빨리 자랍니다.']},
+  {id:'make', title:'만들기 · 입체 조형', sub:'종이접기, 클레이, 박스 만들기를 좋아해요',
+   rec:'입체 조형 · 재료 탐색 프로젝트 반',
+   why:'평면보다 손으로 만지고 조립할 때 집중력이 살아나는 아이예요. 3D 감각이 뛰어나 디자인·건축적 사고로 이어지기 좋습니다.',
+   tips:['재활용 상자·빨대·테이프를 주고 "탈 것 하나 만들어 볼까?"처럼 작은 미션을 주세요.','만든 뒤에는 작은 메모지에 작품 이름과 설명을 한 줄 적어 전시해 주세요.']},
+  {id:'shy', title:'망설임 · 자신감 필요', sub:'"못 그리겠어"라며 시작을 어려워해요',
+   rec:'소근육 · 즐거운 재료 친해지기 반',
+   why:'잘 그려야 한다는 부담 때문에 손이 멈추는 경우가 많아요. 정답 없는 재료 놀이부터 시작해 "내 그림도 멋지다"는 경험을 주는 게 먼저예요.',
+   tips:['흰 도화지 전체보다 작은 엽서 크기 종이로 시작하면 부담이 확 줄어요.','완성도 대신 "이 색 조합이 참 시원하네"처럼 과정 하나만 구체적으로 칭찬해 주세요.']}
+];
+const SIGS = [
+  '시작할 때 "어떻게 그려?"를 자주 물어봐요',
+  '가위질·종이접기 등 손힘을 더 키워주고 싶어요',
+  '한 번 잡으면 오래 몰입하는 편이에요',
+  '집중 시간이 짧아 흥미 위주 수업이 필요해요',
+  '체험 수업을 통해 아이 반응을 먼저 보고 싶어요'
+];
+const $ = id => document.getElementById(id);
+let age = null, st = null;
+$('ages').innerHTML = AGES.map((a,i)=>`<button class="chip" data-i="${i}" aria-pressed="false"><strong>${a.label}</strong><small>${a.sub}</small></button>`).join('');
+$('ages').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  age = AGES[+b.dataset.i]; st = null;
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  $('styles').innerHTML = STYLES.map((s,i)=>`<button class="style-btn" data-i="${i}" aria-pressed="false"><strong>${s.title}</strong><small>${s.sub}</small></button>`).join('');
+  $('s2').hidden = false; $('result').hidden = true;
+  $('s2').scrollIntoView({behavior:'smooth', block:'start'});
+});
+$('styles').addEventListener('click', e => {
+  const b = e.target.closest('.style-btn'); if(!b) return;
+  st = STYLES[+b.dataset.i];
+  document.querySelectorAll('.style-btn').forEach(c => c.setAttribute('aria-pressed', c === b));
+  render();
+});
+function render(){
+  $('result').innerHTML = `<p class="hint">${age.label} · ${st.title}</p>
+    <span class="badge">추천 수업 방향</span>
+    <h2 class="res-title">${st.rec}</h2>
+    <div class="card-box"><h4>왜 이 방향이 맞을까요?</h4><p>${st.why}</p></div>
+    <h3>집에서 해보는 10분 활동</h3>
+    <ol class="rx">${st.tips.map(t=>`<li><span>${t}</span></li>`).join('')}</ol>
+    <h3>아이 모습 체크</h3><p class="hint">해당하는 항목을 누르면 첫 달 적응 포인트가 정리돼요.</p>
+    <div id="sigs">${SIGS.map((t,i)=>`<label class="sig"><input type="checkbox" data-s="${i}"><span>${t}</span></label>`).join('')}</div>
+    <div class="plan" id="plan"></div>
+    <div class="book-box">
+      <div class="bk-head"><span>체험 문의 시 복사되는 아이 성향 요약</span><button type="button" class="bk-copy" id="copy-diag">결과 복사</button></div>
+      <div class="bk-text" id="diag-summary"></div>
+      <a class="cta" id="book-cta" href="tel:${PHONE}">결과 복사하고 체험·상담 전화하기<small>크리아트울산명촌라라미술학원 · ${PHONE} (13:00~ 운영)</small></a>
+      <a class="sub-link" href="${PLACE_URL}" target="_blank" rel="noopener">네이버 플레이스에서 위치 · 수업 안내 보기</a>
+      <p class="bk-msg" id="bk-msg">버튼을 누르면 위 진단 요약이 클립보드에 복사됩니다.</p>
+    </div>`;
+  $('result').hidden = false;
+  plan();
+  $('result').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function plan(){
+  const on = [...document.querySelectorAll('#sigs input')].filter(x=>x.checked).map(x=>+x.dataset.s);
+  const steps = [
+    `1~2주: <b>${st.title}</b> 흥미를 살려 재료와 수업 분위기 적응`,
+    on.includes(1) ? '3주: 가위질·조형·선 긋기로 소근육 힘 기르기' : '3주: 아이 눈높이에 맞춘 주제 표현 확장',
+    on.includes(0) || on.includes(3) ? '4주: 작은 작품 완성 경험으로 "나도 할 수 있다" 자신감 만들기' : '4주: 완성 작품 스토리 발표 및 다음 달 목표 잡기'
+  ];
+  $('plan').innerHTML = `<b class="lv">첫 달 수업 적응 포인트 (주2회 · 주3회 과정 맞춤)</b><ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  $('diag-summary').textContent = `[미술성향진단] ${age.label} · ${st.title} → ${st.rec} (체크 ${on.length}개)`;
+}
+function copyDiag(){
+  const txt = $('diag-summary')?.textContent || ''; if(!txt) return;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{});
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px';
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy');}catch(_){}
+    ta.remove();
+    const m = $('bk-msg');
+    if(m){ m.textContent = '✓ 진단 요약이 복사됐어요! 전화나 카톡 문의 시 바로 전달해 주세요.'; m.classList.add('ok'); }
+  }catch(_){}
+}
+$('result').addEventListener('change', e => { if(e.target.closest('#sigs')) plan(); });
+$('result').addEventListener('click', e => { if(e.target.closest('#copy-diag') || e.target.closest('#book-cta')) copyDiag(); });
+}
+</script></body></html>
