@@ -97,19 +97,19 @@ const TALK = 'https://talk.naver.com/wpuf4gb';
 const BOOK = 'https://m.booking.naver.com/booking/6/bizes/1651562';
 const GRADES = [
   {id:'g1', code:'1', label:'초등 1~2학년', sub:'첫 영어 시작',
-   ceq:'A1 이전 · 기초 발화 단계',
+   ceq:'A1 이전 · 기초 발화 단계', ceqShort:'A1 이전',
    match:['A2 베이직반'],
    note:'이 시기는 단어를 외우는 때가 아니라 영어 소리와 문장에 익숙해지는 때예요. 여기서 말하는 경험이 끊기면 초3부터 읽기가 급해질 때 버티기 어려워집니다.'},
   {id:'g2', code:'2', label:'초등 3~4학년', sub:'읽기·문장 시작',
-   ceq:'A2 Flyers (A2 베이직반 목표)',
+   ceq:'A2 Flyers (A2 베이직반 목표)', ceqShort:'A2 Flyers',
    match:['A2 베이직반'],
    note:'초3~4는 문장의 뼈대(시제·동사)가 만들어지는 구간이에요. 에스픽 A2 베이직반은 A1(Movers) 수료 수준에서 시작해 A2 Flyers를 목표로 잡습니다.'},
   {id:'g3', code:'3', label:'초등 5~6학년', sub:'중등 대비',
-   ceq:'A2 Key(KET) (A2 실전반 목표)',
+   ceq:'A2 Key(KET) (A2 실전반 목표)', ceqShort:'A2 Key(KET)',
    match:['A2 실전반','B1 입문반'],
    note:'초5~6은 중등 내신을 미리 만드는 구간이에요. 문법을 글로 쓰고 말로 꺼내는 연습이 되어 있어야 중1 첫 시험에서 시간이 남습니다.'},
   {id:'g4', code:'4', label:'중등 1~3학년', sub:'내신·B1 목표',
-   ceq:'B1 Preliminary(PET) · 중3 전 B1',
+   ceq:'B1 Preliminary(PET) · 중3 전 B1', ceqShort:'B1 Preliminary(PET)',
    match:['B1 입문반','B1 마스터반'],
    note:'에스픽은 중3 이전에 캠브리지 B1을 완성하는 것을 목표로 반을 운영합니다. B1은 교과·비문학 지문 독해와 논리 에세이까지 이어지기 때문에, 단계별 입학 기준을 확인하는 게 먼저예요.'}
 ];
@@ -237,7 +237,7 @@ function summaryText(){
   const on = picked();
   let t = `[영어 체크] ${grade.label} · ${area.sub}`;
   if(sym) t += ` / ${sym.label}`;
-  t += ` → 상담코드 ${code()} (목표 ${grade.ceq})`;
+  t += ` → 상담코드 ${code()} · 목표 ${grade.ceqShort}`;
   if(on.length) t += ` (체크 ${on.length}개: ${on.join(', ')})`;
   return t;
 }
