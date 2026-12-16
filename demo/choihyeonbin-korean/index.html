@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>중·고등 국어 1분 체크 | 최현빈국어학원</title>
+<meta name="description" content="학년과 고민을 고르면 상담 때 먼저 볼 지점과 상담 코드가 나옵니다. 1분이면 끝나요.">
+<meta property="og:title" content="중·고등 국어 1분 체크 | 최현빈국어학원">
+<meta property="og:description" content="학년과 고민을 고르면 상담 때 먼저 볼 지점과 상담 코드가 나옵니다. 1분이면 끝나요.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1c2230;--sub:#5f6678;--line:#e4dfd4;--navy:#1b2a4d;--gold:#ffc440;--coral:#d9503a;--teal:#1d7d86}
@@ -81,18 +85,27 @@ footer .sample-badge{margin:0 0 8px}
 </footer>
 <script>
 (() => {
+// ▼ 이 학원 전용 GoatCounter 주소를 넣으면 집계가 켜집니다. 예: 'https://chb-pilot.goatcounter.com/count'
+//   원본 학원(suzip) 집계 주소는 절대 넣지 마세요.
+const GC = '';
+if (GC) {
+  const g = document.createElement('script');
+  g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.setAttribute('data-goatcounter', GC);
+  document.head.appendChild(g);
+}
+const SRC = (() => { try { const v = new URLSearchParams(location.search).get('src') || 'direct'; return /^[a-z0-9_-]{1,20}$/.test(v) ? v : 'other'; } catch(_) { return 'direct'; } })();
 const PHONE = '0507-1395-8894';
 const BOOK = 'https://m.booking.naver.com/booking/6/bizes/1595415';
 const TALK = 'https://talk.naver.com/w8jg6lk';
 const GRADES = [
   {id:'g1', code:'1', label:'중등 1~2학년', sub:'내신 첫 시험',
-   note:'중등 국어는 범위가 좁아도 개념과 서술형이 같이 나옵니다. 고헌중 1학년 2학기 중간고사도 1단원 범위에 「동백꽃」·「홍길동전」 소설 개념과 토의하기, 서술형 6문항이 함께 출제됐습니다. 범위가 좁을수록 개념을 정확히 잡았는지가 등급을 가릅니다.'},
+   note:'중등 국어는 범위가 좁아도 소설의 시점·서술자 같은 개념과 서술형이 같이 나옵니다. 범위가 좁을수록 개념을 정확히 잡았는지에서 점수가 갈립니다.'},
   {id:'g2', code:'2', label:'중등 3학년', sub:'예비고 겨울',
    note:'중3 겨울은 고등 국어로 넘어가는 구간이에요. 예비고 겨울에 문학 갈래와 비문학 지문 구조를 잡아 두면 고1 첫 지필에서 시간이 남습니다.'},
   {id:'g3', code:'3', label:'고등 1학년', sub:'공통국어 내신·학평',
-   note:'고1은 학교별로 독서(비문학) 지문 비중이 확 올라갑니다. 화봉고 1학년 공통국어2처럼 내신은 교과서 본문 기준으로, 학평은 지문 구조로 접근이 달라서 둘을 따로 봐야 합니다.'},
-  {id:'g4', code:'4', label:'고등 2학년', sub:'문학·독서 선택',
-   note:'고2는 문학·독서 선택과목과 수능형 지문이 겹칩니다. 화봉고 2학년 독서 파트처럼 지문 자체가 어려운 시험은 배경지식과 문단 구조 파악에서 갈립니다.'}
+   note:'고1은 독서(비문학) 지문 비중이 확 올라갑니다. 내신은 교과서 본문 기준으로, 학력평가는 지문 구조로 접근이 달라서 둘을 따로 봐야 합니다.'},
+  {id:'g4', code:'4', label:'고등 2학년', sub:'선택과목·수능형 지문',
+   note:'고2는 선택과목 시험과 수능형 지문이 겹칩니다. 지문 자체가 어려운 시험은 배경지식과 문단 구조 파악에서 갈립니다.'}
 ];
 const AREAS = [
   {id:'a1', code:'1', label:'문학(시·소설)에서 자꾸 틀려요', sub:'문학 개념',
@@ -129,10 +142,10 @@ const AREAS = [
          '모의고사는 시간 재고 푼 뒤 해설은 다음 날 보게 하세요.']}
 ];
 const SYMPTOMS = [
-  {id:'s1', label:'작품은 아는데 선지 두 개에서 흔들려요', sub:'판단'},
-  {id:'s2', label:'지문을 다 읽어도 남는 게 없어요', sub:'독해'},
-  {id:'s3', label:'서술형에서 쓸 근거를 못 찾아요', sub:'서술형'},
-  {id:'s4', label:'시간이 모자라 마지막 문제를 못 봐요', sub:'시간'}
+  {id:'s1', label:'작품은 아는데 선지 두 개에서 흔들려요', sub:'판단', line:'선지 두 개에서 흔들린다면, 선지의 근거를 지문에서 직접 짚는 연습부터 상담에서 확인해 보세요.'},
+  {id:'s2', label:'지문을 다 읽어도 남는 게 없어요', sub:'독해', line:'읽어도 남지 않는다면, 문단마다 한 줄로 요약하는 습관이 있는지부터 상담에서 확인해 보세요.'},
+  {id:'s3', label:'서술형에서 쓸 근거를 못 찾아요', sub:'서술형', line:'근거를 못 찾는다면, 답안 조건을 먼저 표시하고 지문에 밑줄을 긋는 순서가 잡혀 있는지 확인해 보세요.'},
+  {id:'s4', label:'시간이 모자라 마지막 문제를 못 봐요', sub:'시간', line:'시간이 모자란다면, 지문 한 개에 쓰는 시간을 재 보고 어디서 오래 머무는지부터 확인해 보세요.'}
 ];
 const CHECKS = [
   '숙제를 혼자서 끝내기 어려워해요',
@@ -169,7 +182,25 @@ $('symptoms').addEventListener('click', e => {
   render();
 });
 
-function code(){ return 'K-' + grade.code + area.code; }
+const SAFE = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+let CODE = null;
+function makeCode(){
+  const d = new Date();
+  const mmdd = String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+  let r = ''; for(let i=0;i<3;i++) r += SAFE[Math.floor(Math.random()*SAFE.length)];
+  return 'K' + mmdd + '-' + r;
+}
+function code(){
+  if(CODE) return CODE;
+  const key = 'consultCode_K', today = new Date().toDateString();
+  try{ const v = JSON.parse(localStorage.getItem(key)||'null'); if(v && v.day===today) CODE = v.code; }catch(_){}
+  if(!CODE){ CODE = makeCode(); try{ localStorage.setItem(key, JSON.stringify({code:CODE, day:today})); }catch(_){} }
+  return CODE;
+}
+// 익명 집계: GoatCounter가 붙어 있을 때만 동작 (build_demo.py --goatcounter)
+function track(ev){
+  try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: ev + '/' + SRC + '/' + code() + '/' + grade.code + area.code, title: ev, event: true}); }catch(_){}
+}
 
 function render(){
   $('result').innerHTML = `
@@ -178,6 +209,7 @@ function render(){
     <h2 class="res-title">${area.title}</h2>
     <div class="card-box"><h4>지금 이 방향인 이유</h4><p>${grade.note}</p></div>
     <div class="card-box"><h4>${area.sub}에서 먼저 볼 것</h4><p>${area.why}</p></div>
+    <div class="card-box"><h4>우리 아이 모습: ${sym.sub}</h4><p>${sym.line}</p></div>
     <h3>상담에서 같이 확인하면 좋은 것</h3>
     <ol class="rx">${area.plan.map(t=>`<li><span>${t}</span></li>`).join('')}</ol>
     <h3>집에서 2주만 해 볼 것</h3>
@@ -195,6 +227,7 @@ function render(){
     </div>
     <p class="note">결과는 참고용이에요. 실제 수업 방향과 반 배정은 학원 상담에서 확인해 주세요.</p>`;
   $('result').hidden = false;
+  track('result');
   refresh();
   $('result').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -203,10 +236,10 @@ function picked(){ return [...document.querySelectorAll('.checks input')].filter
 
 function summaryText(){
   const on = picked();
-  let t = `[국어 체크] ${grade.label} · ${area.sub}`;
+  let t = `[상담코드 ${code()}] 국어 체크 · ${grade.label} · ${area.sub}`;
   if(sym) t += ` / ${sym.label}`;
-  t += ` → 상담코드 ${code()}`;
   if(on.length) t += ` (체크 ${on.length}개: ${on.join(', ')})`;
+  t += ` / 상담코드 ${code()}`;
   return t;
 }
 
@@ -221,7 +254,7 @@ function copySummary(){
     const ta = document.createElement('textarea');
     ta.value = txt; ta.setAttribute('readonly','');
     ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px';
-    document.body.appendChild(ta); ta.select();
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
     try{ document.execCommand('copy'); }catch(_){}
     ta.remove();
     const m = $('msg');
@@ -232,7 +265,8 @@ function copySummary(){
 $('result').addEventListener('change', e => { if(e.target.closest('.checks')) refresh(); });
 $('result').addEventListener('click', e => {
   if(e.target.closest('#copy')) copySummary();
-  if(e.target.closest('#cta') || e.target.closest('#cta2')) copySummary();
+  if(e.target.closest('#cta')){ copySummary(); track('book'); }
+  if(e.target.closest('#cta2')){ copySummary(); track('talk'); }
 });
 })();
 </script></body></html>
