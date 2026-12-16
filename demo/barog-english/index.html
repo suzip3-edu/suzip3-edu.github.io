@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 아이 영어 1분 체크 | 바로그영어</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1b2130;--sub:#5d6577;--line:#e2e6dc;--navy:#17305a;--gold:#ffc440;--coral:#d9553d;--teal:#16837c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:hidden}
+header{background:var(--navy);color:#fff;padding:24px max(5vw,18px) 28px}
+.sample-badge{display:inline-block;margin:0 0 10px;background:var(--gold);color:#16264e;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:900;letter-spacing:.02em}
+.eyebrow{display:inline-block;color:var(--gold);font-size:13.5px;font-weight:700;margin-bottom:6px}
+header h1{margin:0;font-size:clamp(27px,6vw,40px);line-height:1.16;font-weight:900;word-break:keep-all}
+header h1 span{color:var(--gold)}
+header p{margin:10px 0 0;color:#cfd7ea;font-size:15.5px;max-width:36em}
+main{max-width:760px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+.step{margin-bottom:26px}
+.step h2{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.step h2 b{background:var(--coral);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px;flex:none}
+.hint{color:var(--sub);font-size:14px;margin:0 0 12px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.chips,.cards{grid-template-columns:1fr}}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip,.card-btn{min-height:64px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;text-align:left}
+.chip strong,.card-btn strong{display:block;font-size:17px;margin-bottom:2px}
+.chip small,.card-btn small{color:var(--sub);font-size:13px;display:block}
+.chip[aria-pressed=true],.card-btn[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.chip[aria-pressed=true] small,.card-btn[aria-pressed=true] small{color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#result{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px clamp(16px,4vw,28px)}
+#result[hidden]{display:none}
+.code-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.code-label{font-size:13px;font-weight:700;color:var(--teal)}
+.code{font-size:22px;font-weight:900;letter-spacing:.06em;background:#e9f5f3;color:#0f5f5a;border:1.5px solid #b4dcd7;border-radius:12px;padding:4px 12px}
+.res-title{font-size:clamp(20px,4.4vw,26px);line-height:1.28;margin:0 0 8px;font-weight:900;word-break:keep-all}
+.badge{display:inline-block;background:#fce9e4;color:var(--coral);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.card-box{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.card-box h4{margin:0 0 6px;font-size:16px}
+.card-box p{margin:0;font-size:14.5px}
+h3{font-size:18px;margin:20px 0 4px}
+ol.rx{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:r}
+ol.rx li{counter-increment:r;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+ol.rx li::before{content:counter(r);flex:none;width:28px;height:28px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:14px}
+.tips{margin:6px 0 0;padding-left:18px}
+.tips li{font-size:14.5px;margin-bottom:6px}
+.checks{display:grid;gap:2px;margin-top:6px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.ck:first-child{border-top:0}
+.ck input{width:22px;height:22px;flex:none;margin-top:2px}
+.book-box{margin-top:20px;border:2px dashed var(--teal);border-radius:18px;padding:14px 16px;background:#f1faf9}
+.bk-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:13.5px;font-weight:700;color:#0f5f5a}
+.bk-text{font-size:13.5px;line-height:1.45;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;word-break:keep-all}
+.bk-copy{min-height:38px;border-radius:10px;border:1.5px solid var(--teal);background:#fff;color:#0f5f5a;font-weight:700;font-size:13px;padding:4px 12px;flex:none}
+.cta{display:block;text-align:center;margin-top:12px;background:var(--navy);color:#fff;text-decoration:none;border-radius:16px;padding:16px;font-weight:900;font-size:17.5px}
+.cta small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.sub-link{display:block;text-align:center;margin-top:10px;font-size:13.5px;color:var(--sub);text-decoration:underline}
+.bk-msg{font-size:12.5px;color:var(--sub);margin:8px 0 0;min-height:1.3em}
+.bk-msg.ok{color:#0f5f5a;font-weight:700}
+footer{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--sub);font-size:13px}
+</style></head><body>
+<header>
+  <p class="sample-badge">샘플 · 제작 정재훈</p>
+  <span class="eyebrow">바로그영어 학부모님을 위한</span>
+  <h1>우리 아이 영어 <span>1분 체크</span></h1>
+  <p>학년과 지금 걸리는 부분을 고르면, 입학 상담 전에 확인하면 좋은 순서와 상담 코드가 함께 나옵니다.</p>
+</header>
+<main>
+  <section class="step"><h2><b>1</b>학년을 골라 주세요</h2><p class="hint">지금 다니는 학년 기준이면 돼요.</p><div class="chips" id="grades"></div></section>
+  <section class="step" id="s2" hidden><h2><b>2</b>지금 가장 급한 건 무엇인가요?</h2><p class="hint">하나만 골라 주세요.</p><div class="cards" id="areas"></div></section>
+  <section class="step" id="s3" hidden><h2><b>3</b>영어 지문을 볼 때 아이 모습은?</h2><p class="hint">가장 자주 보이는 모습 하나를 골라 주세요.</p><div class="cards" id="symptoms"></div></section>
+  <section id="result" hidden aria-live="polite"></section>
+</main>
+<footer>참고용 체크예요. 같은 답이라도 학교 진도와 시험 범위에 따라 상담 방향은 달라질 수 있고, 이름·연락처는 저장하지 않아요.<br>바로그영어 · 울산 북구 신천로 103 (에듀파크 에일린의 뜰) · 0507-1364-3140<br><span style="font-size:12px">샘플 페이지 · 제작 정재훈 (학원 공식 홈페이지가 아닙니다)</span></footer>
+<script>
+{
+const PHONE = '0507-1364-3140';
+const TALK = 'https://talk.naver.com/w6n788r';
+const GRADES = [
+  {id:'g1', code:'1', label:'초등 3~4학년', sub:'문장 읽기 시작',
+   note:'이 시기는 낱말과 문장을 소리 내어 읽는 단계에서 뜻으로 넘어가는 때예요. 여기서 문장 구조를 잡으면 중등 지문이 길어져도 버팁니다.'},
+  {id:'g2', code:'2', label:'초등 5~6학년', sub:'해석·어휘 확장',
+   note:'초5~6은 중등 내신을 미리 만드는 구간이에요. 지문 해석과 어휘를 같이 잡아 두면 중1 첫 시험에서 시간이 남습니다.'},
+  {id:'g3', code:'3', label:'중등 1~2학년', sub:'내신·문법 정리',
+   note:'중등 영어는 학교별 본문과 서술형 비중이 달라서, 같은 점수라도 어디서 빠졌는지를 나눠 봐야 합니다.'},
+  {id:'g4', code:'4', label:'중3~고1', sub:'모의고사·수능',
+   note:'고등 영어는 지문 길이와 어휘 난도가 한 번에 올라갑니다. 모의고사 등급은 독해 속도와 어휘에서 먼저 갈립니다.'}
+];
+const AREAS = [
+  {id:'a1', code:'1', label:'단어는 아는데 해석이 안 돼요', sub:'리딩',
+   title:'낱말 뜻을 문장으로 묶는 연습이 먼저예요',
+   why:'단어를 하나씩 알더라도 문장 구조가 안 잡히면 해석이 끊깁니다. 주어·동사를 먼저 찾고 덩어리로 끊어 읽는 습관이 필요해요.',
+   plan:['문장에서 주어와 동사를 먼저 표시하게 하기',
+         '한 문장을 세 덩어리로 끊어 읽기',
+         '해석한 문장을 한국어로 말로 설명해 보기'],
+   tips:['모르는 단어는 문장 다 읽은 뒤에 찾게 해 주세요.',
+         '같은 지문을 소리 내어 두 번 읽으면 끊어 읽기가 빨리 붙습니다.']},
+  {id:'a2', code:'2', label:'문법이 계속 헷갈려요', sub:'문법',
+   title:'용어보다 문장 안에서 확인하는 문법이 필요해요',
+   why:'개념을 외워도 문제에서 못 쓰는 경우가 많아요. 문법은 그 문장이 왜 그렇게 쓰였는지로 확인해야 시험에서 흔들리지 않습니다.',
+   plan:['틀린 문법 문제를 문장째로 다시 읽기',
+         '같은 문법이 쓰인 문장을 본문에서 찾아 표시하기',
+         '서술형 답안에 문법 근거를 한 줄로 쓰기'],
+   tips:['문법 용어를 한국어로 다시 설명하게 해 보세요.',
+         '한 번에 한 항목만, 일주일 단위로 확인하는 편이 낫습니다.']},
+  {id:'a3', code:'3', label:'서술형·영작에서 감점돼요', sub:'쓰기',
+   title:'문장을 짧게 쓰고 스스로 고치는 순서가 필요해요',
+   why:'영작은 어려운 표현보다 정확한 문장이 점수를 만듭니다. 주어+동사로 먼저 쓰고, 시제와 수를 마지막에 확인하는 순서를 몸에 익혀야 해요.',
+   plan:['답안을 먼저 우리말로 한 문장으로 정리하기',
+         '주어·동사 중심으로 짧게 영작하기',
+         '쓴 뒤 시제·단수복수를 스스로 표시해 확인하기'],
+   tips:['10단어 안쪽 문장부터 정확하게 쓰게 해 주세요.',
+         '틀린 문장은 고쳐 주기보다 어디가 틀렸는지 찾게 하는 편이 오래 남아요.']},
+  {id:'a4', code:'4', label:'내신·모의고사 점수가 안 올라요', sub:'시험 대비',
+   title:'틀린 이유를 유형으로 나눠야 등급이 올라요',
+   why:'같은 점수라도 원인이 다릅니다. 시간 부족인지, 어휘인지, 선택지 판단인지 나눠 보면 다음 시험에서 줄일 부분이 보여요.',
+   plan:['틀린 문제를 어휘·시간·판단으로 표시해 오기',
+         '학교 본문과 모의고사 지문을 따로 정리하기',
+         '시험 전 10분용 요약 노트 한 장 만들기'],
+   tips:['오답은 다시 풀기보다 이유 한 줄 적기가 효과적이에요.',
+         '모의고사는 시간 재고 푼 뒤 해설은 다음 날 보게 해 주세요.']}
+];
+const SYMPTOMS = [
+  {id:'s1', label:'해석하다 앞에서 읽은 내용을 잊어요', sub:'이해'},
+  {id:'s2', label:'단어는 아는데 문장이 안 이어져요', sub:'구조'},
+  {id:'s3', label:'시험 보면 시간이 늘 부족해요', sub:'속도'},
+  {id:'s4', label:'문법은 아는데 문제에서 헷갈려요', sub:'적용'}
+];
+const CHECKS = [
+  '숙제를 혼자서 끝내기 어려워해요',
+  '학원 숙제 양보다 이해 확인이 필요해 보여요',
+  '시험 전에만 영어를 몰아서 해요',
+  '말하기는 되는데 시험 점수는 낮아요'
+];
+const $ = id => document.getElementById(id);
+let grade = null, area = null, sym = null;
+const press = (box, btn) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+
+$('grades').innerHTML = GRADES.map((g,i)=>`<button class="chip" data-i="${i}" aria-pressed="false"><strong>${g.label}</strong><small>${g.sub}</small></button>`).join('');
+$('areas').innerHTML = AREAS.map((a,i)=>`<button class="card-btn" data-i="${i}" aria-pressed="false"><strong>${a.label}</strong><small>${a.sub}</small></button>`).join('');
+$('symptoms').innerHTML = SYMPTOMS.map((s,i)=>`<button class="card-btn" data-i="${i}" aria-pressed="false"><strong>${s.label}</strong><small>${s.sub}</small></button>`).join('');
+
+$('grades').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  grade = GRADES[+b.dataset.i]; area = null; sym = null;
+  press($('grades'), b);
+  $('s2').hidden = false; $('s3').hidden = true; $('result').hidden = true;
+  $('s2').scrollIntoView({behavior:'smooth', block:'start'});
+});
+$('areas').addEventListener('click', e => {
+  const b = e.target.closest('.card-btn'); if(!b) return;
+  area = AREAS[+b.dataset.i];
+  press($('areas'), b);
+  $('s3').hidden = false; $('result').hidden = true;
+  $('s3').scrollIntoView({behavior:'smooth', block:'start'});
+});
+$('symptoms').addEventListener('click', e => {
+  const b = e.target.closest('.card-btn'); if(!b) return;
+  sym = SYMPTOMS[+b.dataset.i];
+  press($('symptoms'), b);
+  render();
+});
+
+function code(){ return 'E-' + grade.code + area.code; }
+
+function render(){
+  $('result').innerHTML = `
+    <div class="code-wrap"><span class="code-label">상담 코드</span><span class="code" id="code">${code()}</span></div>
+    <span class="badge">${grade.label} · ${area.sub}</span>
+    <h2 class="res-title">${area.title}</h2>
+    <div class="card-box"><h4>지금 이 순서인 이유</h4><p>${grade.note}</p></div>
+    <div class="card-box"><h4>${area.sub}에서 먼저 볼 것</h4><p>${area.why}</p></div>
+    <h3>입학 상담에서 같이 확인할 것</h3>
+    <ol class="rx">${area.plan.map(t=>`<li><span>${t}</span></li>`).join('')}</ol>
+    <h3>집에서 2주만 해 볼 것</h3>
+    <ul class="tips">${area.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    <h3>해당하는 것에 표시해 주세요</h3>
+    <p class="hint">누르면 위 요약에 함께 담겨요. (선택)</p>
+    <div class="checks">${CHECKS.map((t,i)=>`<label class="ck"><input type="checkbox" data-c="${i}"><span>${t}</span></label>`).join('')}</div>
+    <div class="book-box">
+      <div class="bk-head"><span>상담 신청 때 붙여넣는 요약</span><button type="button" class="bk-copy" id="copy">결과 · 코드 복사</button></div>
+      <div class="bk-text" id="summary"></div>
+      <a class="cta" id="cta" href="${TALK}" target="_blank" rel="noopener">결과 복사하고 톡톡으로 상담 신청<small>바로그영어 · 톡톡 1:1 상담 (문의 남기면 순서대로 답변)</small></a>
+      <a class="sub-link" href="tel:${PHONE}">전화로 바로 문의하기 · ${PHONE}</a>
+      <p class="bk-msg" id="msg">버튼을 누르면 위 요약과 상담 코드가 복사됩니다.</p>
+    </div>`;
+  $('result').hidden = false;
+  refresh();
+  $('result').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function picked(){ return [...document.querySelectorAll('.checks input')].filter(x=>x.checked).map(x=>CHECKS[+x.dataset.c]); }
+
+function summaryText(){
+  const on = picked();
+  let t = `[영어 체크] ${grade.label} · ${area.sub}`;
+  if(sym) t += ` / ${sym.label}`;
+  t += ` → 상담코드 ${code()}`;
+  if(on.length) t += ` (체크 ${on.length}개: ${on.join(', ')})`;
+  return t;
+}
+
+function refresh(){
+  const s = $('summary'); if(s) s.textContent = summaryText();
+}
+
+function copySummary(){
+  const txt = summaryText();
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{});
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(_){}
+    ta.remove();
+    const m = $('msg');
+    if(m){ m.textContent = '✓ 요약과 상담 코드가 복사됐어요. 톡톡 대화창에 그대로 붙여넣어 주세요.'; m.classList.add('ok'); }
+  }catch(_){}
+}
+
+$('result').addEventListener('change', e => { if(e.target.closest('.checks')) refresh(); });
+$('result').addEventListener('click', e => {
+  if(e.target.closest('#copy')) copySummary();
+  if(e.target.closest('#cta')) copySummary();
+});
+}
+</script></body></html>
