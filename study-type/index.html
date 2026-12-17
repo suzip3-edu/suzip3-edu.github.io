@@ -1074,6 +1074,11 @@ function drawResultCard(type, code, s){
   x.strokeStyle = "rgba(255,255,255,.18)"; x.lineWidth = 2;
   x.beginPath(); x.moveTo(72, 560); x.lineTo(1008, 560); x.stroke();
 
+  x.textAlign = "left";
+  x.fillStyle = "#8fa0c4";
+  x.font = "600 22px " + FONT;
+  x.fillText("● 1개는 축마다 5문항 중 1문항", 72, 598);
+
   for(var i = 0; i < 4; i++){
     var a = AXES[i];
     var p = Math.max(0, Math.min(100, s[i])), q = 100 - p;
@@ -1104,11 +1109,6 @@ function drawResultCard(type, code, s){
     x.fillStyle = leftWin ? "#8fa0c4" : "#ffffff";
     x.fillText((leftWin ? "" : dotParts(q).text + "  ") + a.rightLabel, 1008, top + 104);
   }
-
-  x.textAlign = "left";
-  x.fillStyle = "#8fa0c4";
-  x.font = "600 22px " + FONT;
-  x.fillText("● 1개는 축마다 5문항 중 1문항", 72, 1188);
 
   x.textAlign = "left";
   x.fillStyle = "#8fa0c4";
