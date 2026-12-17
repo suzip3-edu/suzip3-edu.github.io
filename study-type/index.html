@@ -111,10 +111,15 @@ main{max-width:720px;margin:0 auto;padding:20px max(4vw,16px) 40px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;border:2px solid var(--line);background:var(--card-2);color:var(--ink);border-radius:16px;padding:13px 14px;font-size:16px;font-weight:700;line-height:1.45;word-break:keep-all;-webkit-tap-highlight-color:transparent;transition:border-color .12s,transform .12s,background .12s}
 .opt:hover{border-color:var(--teal)}
 .opt:active{transform:scale(.985);background:color-mix(in srgb,var(--teal) 12%,var(--card))}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--card))}
 .opt-key{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--key-bg);color:var(--key-fg);font-size:13px;font-weight:900}
 .backbtn{margin-top:14px;min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--sub);border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px}
 
 /* ---------- result ---------- */
+.shared-band{margin:0 0 14px;background:color-mix(in srgb,var(--gold) 22%,var(--card));border:2px solid var(--gold);border-radius:18px;padding:14px 16px}
+.shared-band .sb-k{margin:0 0 10px;font-size:14.5px;font-weight:900;line-height:1.45;color:var(--ink);word-break:keep-all}
+.shared-band .sb-btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:14px;background:var(--cta-bg);color:var(--cta-fg);font-weight:900;font-size:17px;letter-spacing:-.01em;box-shadow:0 5px 0 var(--cta-shadow);-webkit-tap-highlight-color:transparent}
+.shared-band .sb-btn:active{transform:translateY(2px);box-shadow:0 3px 0 var(--cta-shadow)}
 .res-card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px clamp(16px,4vw,26px);box-shadow:var(--shadow)}
 .res-kicker{margin:0 0 8px;font-size:13.5px;font-weight:800;color:var(--teal-txt);letter-spacing:.01em}
 .res-name{margin:0 0 6px;font-size:clamp(34px,9.4vw,50px);line-height:1.14;font-weight:900;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
@@ -129,7 +134,11 @@ main{max-width:720px;margin:0 auto;padding:20px max(4vw,16px) 40px}
 .ax-ends b{font-weight:500}
 .ax-ends .win{color:var(--ink)}
 .ax-ends .win b{font-weight:900}
-.ax-ends .pct{font-variant-numeric:tabular-nums}
+.ax-ends .dots{font-size:12.5px;line-height:1;letter-spacing:-.04em;white-space:nowrap;font-weight:400}
+.ax-ends .dots b{font-weight:400;color:var(--teal-txt)}
+.ax-ends .dots i{font-style:normal;color:color-mix(in srgb,var(--sub) 45%,transparent)}
+.axes-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.5}
+.preview-note{margin:0;padding:12px 14px;border-radius:14px;background:var(--card-2);border:1px dashed var(--line);font-size:13.5px;color:var(--sub);line-height:1.55}
 .ax-track{display:flex;height:12px;border-radius:999px;background:var(--track);margin-top:5px;overflow:hidden}
 .ax-track i{display:block;height:100%}
 .ax-track .l{background:var(--teal)}
@@ -256,12 +265,18 @@ footer a{color:var(--teal-txt)}
   </section>
 
   <section id="result" hidden aria-live="polite" aria-label="수학 학습성향 테스트 결과">
+    <div class="shared-band" id="shared-band" hidden>
+      <p class="sb-k">친구가 공유한 결과예요</p>
+      <button type="button" class="sb-btn" id="start-from-share" data-gc-event="start-from-share">우리 아이도 테스트해 보기</button>
+    </div>
     <div class="res-card">
-      <p class="res-kicker">우리 아이의 수학 학습유형</p>
+      <p class="res-kicker" id="res-kicker">우리 아이의 수학 학습유형</p>
       <h2 class="res-name" id="res-name"></h2>
       <p class="res-tag" id="res-tag"></p>
       <p class="res-code-note">상담 참고용 유형코드 <b id="res-code">----</b></p>
+      <p class="preview-note" id="preview-note" hidden>다른 유형을 미리 보는 화면이에요. 테스트를 마치면 우리 아이의 4축 그래프가 나와요.</p>
       <div class="axes" id="res-axes"></div>
+      <p class="axes-note" id="axes-note">● 1개는 축마다 5문항 중 1문항을 고른 것이에요.</p>
     </div>
 
     <div class="explain">
@@ -396,7 +411,7 @@ var TYPES = {
   CIHG: {
     name: "패턴 스피더",
     tagline: "코치를 만나면 빠르게 달리는 패턴 속공형",
-    desc: "차분하고 머리 회전이 빠르며, 패턴과 유형을 익히는 데 강해요. 다만 스스로 루틴을 만들기보다 가이드와 칭찬이 있을 때 꾸준해지는 타입이에요.",
+    desc: "차분하고 풀이에 손이 빠르며, 패턴과 유형을 익히는 데 강해요. 다만 스스로 루틴을 만들기보다 가이드와 칭찬이 있을 때 꾸준해지는 타입이에요.",
     traits: [
       "유형을 보여 주면 “이렇게 푸는구나”를 빠르게 익혀요.",
       "부모님이나 선생님의 한마디에 공부 속도가 확 달라져요.",
@@ -417,7 +432,7 @@ var TYPES = {
     desc: "시험장에서 흔들리지 않고, 원리부터 차근차근 따지며, 스스로 계획을 세워 꼼꼼히 해내는 타입이에요. 시간이 조금 걸려도 정확도가 높아요.",
     traits: [
       "개념을 충분히 이해할 때까지 다음으로 넘어가지 않아요.",
-      "서술형과 고난도 문제에서 강해요.",
+      "서술형처럼 과정을 쓰는 문제에서 강점을 보이기 쉬워요.",
       "시험장에서 마음이 차분해 실력을 그대로 발휘해요.",
       "너무 신중해서 제한 시간 안에 다 못 푸는 경우가 있어요."
     ],
@@ -504,7 +519,7 @@ var TYPES = {
   NIAG: {
     name: "불꽃 메이트",
     tagline: "마음이 섬세하지만, 함께하면 원리를 잡는 타입",
-    desc: "마음이 섬세하고 머리 회전이 빠르며, 혼자보다 선생님이나 부모님과 함께 확인할 때 이해가 오래 남는 타입이에요.",
+    desc: "마음이 섬세하고 풀이에 손이 빠르며, 혼자보다 선생님이나 부모님과 함께 확인할 때 이해가 오래 남는 타입이에요.",
     traits: [
       "원리를 이해하면 답이 빠르게 보이는 편이에요.",
       "시험 직전엔 마음이 앞서 확인을 받고 싶어 해요.",
@@ -522,7 +537,7 @@ var TYPES = {
   NIHS: {
     name: "불꽃 번개",
     tagline: "알아보는 순간이 빠르고, 한 번 더 확인하면 빛나는 타입",
-    desc: "머리 회전이 빠르고 패턴을 잘 알아보며, 그때그때 떠오른 감각으로 밀어붙이는 타입이에요. 시험 때 마음을 가다듬는 연습이 실력을 한 단계 올려 줘요.",
+    desc: "풀이에 손이 빠르고 패턴을 잘 알아보며, 그때그때 떠오른 감각으로 밀어붙이는 타입이에요. 시험 때 마음을 가다듬는 연습이 실력을 한 단계 올려 줘요.",
     traits: [
       "문제를 보면 답의 방향이 빠르게 떠올라요.",
       "새로운 유형도 금방 익히지만 깊이 파고들기까지는 잘 안 가요.",
@@ -535,7 +550,7 @@ var TYPES = {
       "하루 15분, 유형 하나를 끝까지 정복하는 작은 목표를 만들어요.",
       "시험 전날엔 새 문제보다 그동안 푼 문제를 다시 보게 해요."
     ],
-    tip: "머리는 이미 빠르니 “다시 한 번 확인”만 함께 챙겨 주세요. 실력은 이미 충분해요."
+    tip: "머리는 이미 빠르니 “다시 한 번 확인”만 함께 챙겨 주세요. 빠르게 알아보는 건 이미 큰 강점이에요."
   },
   NIHG: {
     name: "불꽃 트레이니",
@@ -550,7 +565,7 @@ var TYPES = {
     study: [
       "매일 작은 목표(문제 5개)를 체크리스트로 만들어 완료 칸을 채우게 해요.",
       "시험 전날에는 오답 노트를 함께 보며 “이건 맞힐 수 있어”라고 짚어요.",
-      "문제를 다 푼 뒤 1분간 검산하는 형식을 꼭 넣어요.",
+      "문제를 다 푼 뒤 1분간 검산하는 습관을 꼭 넣어요.",
       "주 1회는 설명을 듣기만 하지 말고, 스스로 풀이를 말해 보게 하세요."
     ],
     tip: "아이에겐 “같이 하자” 한마디가 가장 큰 힘이 돼요. 작은 성공을 자주 함께 만들어 주세요."
@@ -562,7 +577,7 @@ var TYPES = {
     traits: [
       "개념을 깊이 이해하고 계획적으로 공부해요.",
       "틀린 곳이 없도록 꼼꼼히 확인하는 편이에요.",
-      "시험만 다가오면 마음이 앞서 잠이 잘 안 오기도 해요.",
+      "시험이 다가오면 평소보다 늦게까지 붙잡고 있기도 해요.",
       "어려운 문제가 나오면 시간이 없다는 생각에 잠시 멈춰 버려요."
     ],
     study: [
@@ -585,7 +600,7 @@ var TYPES = {
     ],
     study: [
       "풀이를 쓴 뒤 “근거 한 줄”을 적어 선생님께 확인받는 습관을 만들어요.",
-      "시험 전에는 헷갈리는 문제와 익숙한 문제를 따로 나눠 놓고 익숙한 것만 옆에 둬요.",
+      "시험 전날엔 헷갈리는 문제보다 익숙한 문제로 마무리해요.",
       "시간 재기 연습을 통해 “1분 고민 후 넘기기”를 몸에 익히게 해요.",
       "스스로 오답을 체크하는 칸을 만들어 확인받지 못해도 진도를 이어 가게 해요."
     ],
@@ -635,18 +650,18 @@ var QUESTIONS = [
   { q:"우리 아이는 수학 시험 날 아침, 어떤 모습인가요?", opts:[
     { t:"오늘 볼 범위를 한 번 훑고 차분하게 마음을 가다듬는 편이에요", v:"C" },
     { t:"틀린 곳이 없을지 신경 쓰여 마음이 먼저 급해지는 편이에요", v:"N" } ] },
-  { q:"시험지를 받고 첫 문제가 잘 안 풀릴 때, 우리 아이는", opts:[
-    { t:"머리가 하얘져서 그 문제만 계속 맴도는 편이에요", v:"N" },
-    { t:"일단 넘기고 다음 문제부터 푸는 편이에요", v:"C" } ] },
-  { q:"시험 중 어려운 문제를 만나면, 우리 아이는", opts:[
-    { t:"깊게 숨을 쉬고 아는 것부터 차근차근 써 보는 편이에요", v:"C" },
-    { t:"심장이 빨리 뛰고 문제가 눈에 잘 안 들어오는 편이에요", v:"N" } ] },
+  { q:"시험이 끝나고 우리 아이가 주로 하는 말은", opts:[
+    { t:"“어려운 문제 하나에 시간을 너무 많이 썼어”라고 아쉬워해요", v:"N" },
+    { t:"“모르는 건 넘기고 끝까지 다 풀었어”라고 말해요", v:"C" } ] },
+  { q:"집에서 시간을 재고 문제를 풀게 하면, 우리 아이는", opts:[
+    { t:"평소처럼 차분하게 푸는 편이에요", v:"C" },
+    { t:"시간이 신경 쓰여 평소보다 실수가 늘어나는 편이에요", v:"N" } ] },
   { q:"수학 시험이 끝난 직후, 우리 아이는", opts:[
     { t:"틀린 문제가 자꾸 떠올라서 한참 마음에 남는 편이에요", v:"N" },
     { t:"끝난 시험은 담담하게 넘기고 다음을 생각하는 편이에요", v:"C" } ] },
   { q:"수학 수행평가나 모의고사 전날, 우리 아이는", opts:[
     { t:"평소처럼 공부하고 정한 시간에 자는 편이에요", v:"C" },
-    { t:"걱정돼서 늦게까지 문제를 더 풀거나 잠이 잘 안 오는 편이에요", v:"N" } ] },
+    { t:"한 문제라도 더 보려고 평소보다 늦게까지 붙잡고 있는 편이에요", v:"N" } ] },
 
   { q:"우리 아이가 수학 문제를 풀 때", opts:[
     { t:"답이 보이면 바로 쓰고 다음 문제로 넘어가는 편이에요", v:"I" },
@@ -656,12 +671,12 @@ var QUESTIONS = [
     { t:"조금 끄적여 보고 빨리 다음 문제로 넘어가는 편이에요", v:"I" } ] },
   { q:"문제집을 풀 때 우리 아이 속도는", opts:[
     { t:"빠르게 양을 많이 풀고 틀린 문제는 나중에 보는 편이에요", v:"I" },
-    { t:"한 단원을 충분히 이해할 때까지 반복하는 편이에요", v:"D" } ] },
+    { t:"양은 적어도 한 문제씩 맞는지 확인하며 넘어가는 편이에요", v:"D" } ] },
   { q:"시험 시간이 5분 남았을 때, 우리 아이는", opts:[
     { t:"푼 문제의 계산을 처음부터 다시 검토하는 편이에요", v:"D" },
     { t:"안 푼 문제부터 빠르게 답을 골라 넘어가는 편이에요", v:"I" } ] },
   { q:"계산 실수가 났을 때, 우리 아이는", opts:[
-    { t:"“빨리 풀다 보면 그럴 수 있지” 하고 넘어가는 편이에요", v:"I" },
+    { t:"“다음 문제에서 더 조심하자” 하고 바로 이어서 푸는 편이에요", v:"I" },
     { t:"왜 틀렸는지 확인하려고 처음부터 다시 풀어 보는 편이에요", v:"D" } ] },
 
   { q:"새 공식을 배울 때, 우리 아이는", opts:[
@@ -757,7 +772,7 @@ function readParams(){
     }
   }
   if(!s) s = defaultScores(t);
-  return { code: t, s: s };
+  return { code: t, s: s, preview: params.get("p") === "1", own: params.get("o") === "1" };
 }
 
 /* ---------- 문항 ---------- */
@@ -806,34 +821,54 @@ function startQuiz(){
   answers = [];
   idx = 0;
   document.title = "수학 학습성향 테스트 | 수학을집어삼키다학원";
+  applyResultMode("own");
   try { history.replaceState(null, "", location.href.split("?")[0].split("#")[0]); } catch(e){}
   renderQuestion();
   showView("quiz");
 }
 function finishQuiz(){
   var r = scoreAnswers(answers);
-  var url = buildURL(r.code, r.s);
+  var url = buildURL(r.code, r.s) + "&o=1";
   try { history.replaceState(null, "", url); } catch(e){}
-  renderResult(r.code, r.s);
+  renderResult(r.code, r.s, false);
+  applyResultMode("own");
   showView("result");
 }
 
 /* ---------- 결과 ---------- */
+var RESULT_KICKER = { own:"우리 아이의 수학 학습유형", shared:"공유받은 수학 학습유형", preview:"유형 미리보기" };
+function applyResultMode(mode){
+  if(!RESULT_KICKER[mode]) mode = "own";
+  var k = $("res-kicker"); if(k) k.textContent = RESULT_KICKER[mode];
+  var band = $("shared-band"); if(band) band.hidden = (mode !== "shared");
+  var ax = $("res-axes"); if(ax) ax.hidden = (mode === "preview");
+  var an = $("axes-note"); if(an) an.hidden = (mode === "preview");
+  var pn = $("preview-note"); if(pn) pn.hidden = (mode !== "preview");
+}
+function dotParts(pct){
+  var n = Math.round(Number(pct) / 20);
+  if(!(n >= 0)) n = 0;
+  if(n > 5) n = 5;
+  var on = "", off = "";
+  for(var i = 0; i < 5; i++){ if(i < n){ on += "●"; } else { off += "○"; } }
+  return { n: n, on: on, off: off, text: on + off };
+}
 function axisLines(s){
   var lines = [];
   for(var i = 0; i < 4; i++){
     var a = AXES[i];
     var p = s[i], q = 100 - p;
     var leftWin = p >= q;
-    lines.push("- " + a.title + ": " + (leftWin ? a.leftLabel : a.rightLabel) + " " + Math.max(p, q) + "%");
+    var d = dotParts(leftWin ? p : q);
+    lines.push("- " + a.title + ": " + (leftWin ? a.leftLabel : a.rightLabel) + " " + d.text + " (5문항 중 " + d.n + "개)");
   }
   return lines;
 }
 function buildShareText(type, code, url, s){
   return "[수학을집어삼키다학원 수학 학습성향 테스트]\n" +
-    "내 수학 학습유형은 「" + type.name + "」 (" + code + ")\n" +
+    "우리 아이 수학 학습유형은 「" + type.name + "」 (" + code + ")\n" +
     axisLines(s).join("\n") + "\n" +
-    "20문항, 1분이면 나도 해볼 수 있어요 → " + url + "\n" +
+    "20문항, 1~2분이면 우리 아이도 해볼 수 있어요 → " + url + "\n" +
     "수학을집어삼키다학원 · 울산 북구 명촌동";
 }
 function buildConsultSummary(type, code, s){
@@ -843,10 +878,10 @@ function buildConsultSummary(type, code, s){
     axisLines(s).join("\n");
 }
 
-function renderResult(code, s){
+function renderResult(code, s, isPreview){
   var type = TYPES[code];
   if(!type) return;
-  document.title = type.name + " | 수학 학습성향 테스트";
+  document.title = type.name + (isPreview ? " 유형 미리보기" : "") + " | 수학 학습성향 테스트";
   currentResult = { code: code, s: s.slice(), type: type };
 
   $("res-code").textContent = code;
@@ -862,14 +897,17 @@ function renderResult(code, s){
     var a = AXES[i];
     var p = s[i], q = 100 - p;
     var leftWin = p >= q;
+    var lp = dotParts(p), rp = dotParts(q);
+    var leftDots = leftWin ? ' <span class="dots" aria-hidden="true"><b>' + lp.on + '</b><i>' + lp.off + '</i></span>' : '';
+    var rightDots = leftWin ? '' : '<span class="dots" aria-hidden="true"><b>' + rp.on + '</b><i>' + rp.off + '</i></span> ';
     axHtml += '<div class="axis">' +
       '<div class="ax-head"><span class="ax-title">' + esc(a.title) + '</span>' +
       '<span class="ax-pick">' + esc(leftWin ? a.leftLabel : a.rightLabel) + '</span></div>' +
       '<div class="ax-ends">' +
-        '<span class="end left' + (leftWin ? " win" : "") + '"><b>' + esc(a.leftLabel) + '</b> <span class="pct">' + p + '%</span></span>' +
-        '<span class="end right' + (!leftWin ? " win" : "") + '"><span class="pct">' + q + '%</span> <b>' + esc(a.rightLabel) + '</b></span>' +
+        '<span class="end left' + (leftWin ? " win" : "") + '"><b>' + esc(a.leftLabel) + '</b>' + leftDots + '</span>' +
+        '<span class="end right' + (!leftWin ? " win" : "") + '">' + rightDots + '<b>' + esc(a.rightLabel) + '</b></span>' +
       '</div>' +
-      '<div class="ax-track" role="img" aria-label="' + esc(a.title + ": " + a.leftLabel + " " + p + "퍼센트, " + a.rightLabel + " " + q + "퍼센트") + '">' +
+      '<div class="ax-track" role="img" aria-label="' + esc(a.title + ": " + a.leftLabel + " 5문항 중 " + lp.n + "개, " + a.rightLabel + " 5문항 중 " + rp.n + "개") + '">' +
         '<i class="l" style="width:' + p + '%"></i><i class="r" style="width:' + q + '%"></i>' +
       '</div>' +
     '</div>';
@@ -890,7 +928,7 @@ function renderResult(code, s){
 
   $("type-grid").innerHTML = ORDER.map(function(c){
     var tt = TYPES[c];
-    return '<a class="tcard' + (c === code ? " cur" : "") + '" href="?t=' + c + '&s=' + defaultScores(c).join(",") + '">' +
+    return '<a class="tcard' + (c === code ? " cur" : "") + '" href="?t=' + c + '&s=' + defaultScores(c).join(",") + '&p=1">' +
       '<span class="tcode">' + c + '</span>' +
       '<span class="tname">' + esc(tt.name) + '</span>' +
       '<span class="ttag">' + esc(tt.tagline) + '</span></a>';
@@ -1061,11 +1099,16 @@ function drawResultCard(type, code, s){
     x.font = "600 26px " + FONT;
     x.textAlign = "left";
     x.fillStyle = leftWin ? "#ffffff" : "#8fa0c4";
-    x.fillText(a.leftLabel + " " + p + "%", 72, top + 104);
+    x.fillText(a.leftLabel + (leftWin ? "  " + dotParts(p).text : ""), 72, top + 104);
     x.textAlign = "right";
     x.fillStyle = leftWin ? "#8fa0c4" : "#ffffff";
-    x.fillText(q + "% " + a.rightLabel, 1008, top + 104);
+    x.fillText((leftWin ? "" : dotParts(q).text + "  ") + a.rightLabel, 1008, top + 104);
   }
+
+  x.textAlign = "left";
+  x.fillStyle = "#8fa0c4";
+  x.font = "600 22px " + FONT;
+  x.fillText("● 1개는 축마다 5문항 중 1문항", 72, 1188);
 
   x.textAlign = "left";
   x.fillStyle = "#8fa0c4";
@@ -1166,6 +1209,7 @@ $("copy-kakao").addEventListener("click", function(){
 $("copy-diag").addEventListener("click", copyDiag);
 $("book-cta").addEventListener("click", copyDiagForBooking);
 $("save-card").addEventListener("click", saveResultCard);
+$("start-from-share").addEventListener("click", startQuiz);
 
 /* ---------- 시작 ---------- */
 (function init(){
@@ -1182,9 +1226,11 @@ $("save-card").addEventListener("click", saveResultCard);
   $("q-total").textContent = String(QUESTIONS.length);
   var p = readParams();
   if(p){
-    renderResult(p.code, p.s);
+    renderResult(p.code, p.s, p.preview);
+    applyResultMode(p.preview ? "preview" : (p.own ? "own" : "shared"));
     showView("result");
   } else {
+    applyResultMode("own");
     showView("intro");
   }
 })();
