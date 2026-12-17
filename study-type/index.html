@@ -1077,13 +1077,13 @@ function drawResultCard(type, code, s){
   x.textAlign = "left";
   x.fillStyle = "#8fa0c4";
   x.font = "600 22px " + FONT;
-  x.fillText("● 1개는 축마다 5문항 중 1문항", 72, 598);
+  x.fillText("● 1개는 축마다 5문항 중 1문항", 72, 594);
 
   for(var i = 0; i < 4; i++){
     var a = AXES[i];
     var p = Math.max(0, Math.min(100, s[i])), q = 100 - p;
     var leftWin = p >= q;
-    var top = 600 + i * 148;
+    var top = 636 + i * 148;
     x.textAlign = "left";
     x.fillStyle = "#9fb0d4";
     x.font = "700 28px " + FONT;
