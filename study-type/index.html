@@ -830,10 +830,16 @@ function finishQuiz(){
   var r = scoreAnswers(answers);
   var url = buildURL(r.code, r.s) + "&o=1";
   try { history.replaceState(null, "", url); } catch(e){}
+  markOwnDone();
   renderResult(r.code, r.s, false);
   applyResultMode("own");
   showView("result");
 }
+/* 내 결과 주소(?t=...&o=1)를 주소창에서 복사해 남에게 보낸 경우에도 상대는 "공유한 결과"로 보이도록,
+   이 브라우저에서 테스트를 마친 기록이 있을 때만 own으로 본다. */
+var OWN_KEY = "studytype-own";
+function markOwnDone(){ try { sessionStorage.setItem(OWN_KEY, "1"); } catch(e){} }
+function hasOwnDone(){ try { return sessionStorage.getItem(OWN_KEY) === "1"; } catch(e){ return false; } }
 
 /* ---------- 결과 ---------- */
 var RESULT_KICKER = { own:"우리 아이의 수학 학습유형", shared:"공유받은 수학 학습유형", preview:"유형 미리보기" };
@@ -1227,7 +1233,7 @@ $("start-from-share").addEventListener("click", startQuiz);
   var p = readParams();
   if(p){
     renderResult(p.code, p.s, p.preview);
-    applyResultMode(p.preview ? "preview" : (p.own ? "own" : "shared"));
+    applyResultMode(p.preview ? "preview" : ((p.own && hasOwnDone()) ? "own" : "shared"));
     showView("result");
   } else {
     applyResultMode("own");
